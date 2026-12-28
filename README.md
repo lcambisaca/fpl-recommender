@@ -2,7 +2,7 @@
 
 A project for busy Fantasy Premier League managers deciding who to start next gameweek. The planned recommender uses a manager's existing 15 players and explains suggested lineup changes.
 
-**Current status** · The [exploration notebook](notebooks/FPL_Exploration.ipynb) fetches a live snapshot, checks IDs and missing values, joins clubs and positions, and summarizes points. The Python packages outline planned work. Training, backtesting and serving are still ahead.
+**Current status** · The [exploration notebook](notebooks/FPL_Exploration.ipynb) fetches a live snapshot, checks IDs and missing values, joins clubs and positions, and summarizes points. The ingestion client retries a timeout once. The other packages outline planned work. Training, backtesting and serving are still ahead.
 
 ## Run locally
 
@@ -10,11 +10,11 @@ Use Python 3.11 and a notebook editor such as VS Code with the Jupyter extension
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
-.\.venv\Scripts\python -m unittest discover -s tests -v
+.\.venv\Scripts\python -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python -m pytest -v
 ```
 
-On macOS or Linux use .venv/bin/python for the last two commands. Select the .venv interpreter as your notebook kernel and run the notebook top to bottom. It makes one GET request to the [FPL snapshot endpoint](https://fantasy.premierleague.com/api/bootstrap-static/). Results change with each refresh. Offline checks cover cell syntax and saved errors only.
+On macOS or Linux use .venv/bin/python for the last two commands. Select the .venv interpreter as your notebook kernel and run the notebook top to bottom. It makes one GET request to the [FPL snapshot endpoint](https://fantasy.premierleague.com/api/bootstrap-static/). Results change with each refresh. Offline checks cover notebook syntax, saved errors, and the HTTP client including timeout retries and response errors.
 
 ## Planned data flow
 
